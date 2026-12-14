@@ -9,6 +9,7 @@
 @import "../../modules/photo-browser/photo-browser.css";
 @import "../../modules/photo-album/photo-album.css";
 @import "../../modules/article/article.css";
+@import "../../modules/photo-collage/photo-collage.css";
 @plugin "daisyui" {
   prefix: "dui-";
 }

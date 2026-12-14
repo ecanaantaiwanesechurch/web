@@ -3037,10 +3037,13 @@ html.cc-photo-album-lock {
   color: var(--article-purple);
 }
 .super-content:has(.cc-article) .notion-quote:not(.bg-gray) {
+  margin: 1.25rem 0 !important;
+  padding: 0 0 0 16px !important;
   border-left: 3px solid var(--article-purple) !important;
-  padding-left: 16px !important;
   font-size: 1.15rem;
   font-weight: 600;
+  text-align: left !important;
+  border-radius: 0 !important;
 }
 .super-content:has(.cc-article) ol.notion-numbered-list {
   list-style: decimal !important;
@@ -3048,6 +3051,169 @@ html.cc-photo-album-lock {
 }
 .super-content:has(.cc-article) ol.notion-numbered-list > .notion-list-item::marker {
   font-weight: 600;
+}
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) {
+  margin: .5rem 0 2.25rem !important;
+  border-top: 2px solid var(--article-purple);
+}
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column {
+  padding: 14px 0 0 18px;
+  border-left: 1px solid rgba(93, 56, 129, .28);
+}
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-text {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-text:nth-child(1 of .notion-text) {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-text:nth-child(2 of .notion-text) {
+  margin: 4px 0 !important;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: #462a6f;
+}
+@media (max-width: 800px) {
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column {
+    width: auto !important;
+    margin: 0 !important;
+  }
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column:nth-child(n + 3) {
+    border-top: 1px solid rgba(93, 56, 129, .28);
+  }
+}
+.notion-callout.bg-pink-light:has(.notion-image) {
+  position: relative;
+  height: clamp(260px, 34vw, 400px);
+  margin: 1.25rem 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+.notion-callout.bg-pink-light:has(.notion-image) .notion-callout__icon, .notion-callout.bg-pink-light:has(.notion-image) .notion-callout__content > :not(.notion-image), .notion-callout.bg-pink-light:has(.notion-image) .notion-image:nth-child(n + 5 of .notion-image), .notion-callout.bg-pink-light .notion-image .notion-caption {
+  display: none !important;
+}
+.notion-callout.bg-pink-light:has(.notion-image) .notion-callout__content {
+  position: static;
+  margin: 0 !important;
+}
+.notion-callout.bg-pink-light .notion-image {
+  position: absolute;
+  margin: 0 !important;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 4px;
+  background: #eee;
+  box-shadow: 0 3px 12px rgba(55, 53, 47, .14), 0 1px 3px rgba(55, 53, 47, .08);
+}
+.notion-callout.bg-pink-light .notion-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(1 of .notion-image) img {
+  object-position: 72% 50%;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(2 of .notion-image) img {
+  object-position: 50% 70%;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) img {
+  object-position: 50% 45%;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(4 of .notion-image) img {
+  object-position: 55% 62%;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(1 of .notion-image) {
+  left: 1%;
+  top: 14%;
+  width: 30%;
+  height: 62%;
+  transform: rotate(-2.5deg);
+  z-index: 1;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(2 of .notion-image) {
+  left: 25%;
+  top: 2%;
+  width: 48%;
+  height: 82%;
+  z-index: 3;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) {
+  left: 70%;
+  top: 6%;
+  width: 29%;
+  height: 50%;
+  transform: rotate(2.5deg);
+  z-index: 2;
+}
+.notion-callout.bg-pink-light .notion-image:nth-child(4 of .notion-image) {
+  left: 67%;
+  top: 58%;
+  width: 24%;
+  height: 40%;
+  transform: rotate(-2deg);
+  z-index: 4;
+}
+@media (max-width: 800px) {
+  .notion-callout.bg-pink-light:has(.notion-image) {
+    height: 82vw;
+    margin-top: .75rem !important;
+  }
+  .notion-callout.bg-pink-light .notion-image {
+    border-width: 4px;
+  }
+  .notion-callout.bg-pink-light .notion-image:nth-child(1 of .notion-image) {
+    left: 2%;
+    top: 53%;
+    width: 46%;
+    height: 42%;
+    transform: rotate(-2deg);
+    z-index: 4;
+  }
+  .notion-callout.bg-pink-light .notion-image:nth-child(2 of .notion-image) {
+    left: 2%;
+    top: 0;
+    width: 66%;
+    height: 58%;
+    z-index: 2;
+  }
+  .notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) {
+    left: 62%;
+    top: 6%;
+    width: 35%;
+    height: 46%;
+    transform: rotate(2deg);
+    z-index: 3;
+  }
+  .notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) img {
+    object-position: 28% 50%;
+  }
+  .notion-callout.bg-pink-light .notion-image:nth-child(4 of .notion-image) {
+    left: 51%;
+    top: 55%;
+    width: 46%;
+    height: 42%;
+    transform: rotate(1.5deg);
+    z-index: 4;
+  }
 }
 .navbar {
   max-width: var(--layout-max-width);

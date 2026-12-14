@@ -34,7 +34,8 @@ party carries a `VENDOR.md` recording the source and our changes.
 - `modules/footer/` - site footer, rendered in place of Super's footer
 - `modules/photo-browser/` - images in a blue callout become a browsable gallery
 - `modules/photo-album/` - Drive albums synced into `cc-photo-album` code blocks, shown as tabs over a photo grid
-- `modules/article/` - calm reading style (optional eyebrow, title, purple section rules) for pages holding a `super-embed:` code block with `<p class="cc-article">Eyebrow</p>` (empty = no eyebrow); CSS only
+- `modules/article/` - calm reading style (optional eyebrow, title, purple section rules, a highlights row from text-only columns) for pages holding a `super-embed:` code block with `<p class="cc-article">Eyebrow</p>` (empty = no eyebrow); CSS only
+- `modules/photo-collage/` - images in a pink callout become overlapping prints (made for 4: left, centre, right, front); CSS only
 
 ## Tailwind Configuration
 

@@ -119,10 +119,13 @@
 
 /* Quotes: purple bar (the grey quote stays with service-times) */
 .super-content:has(.cc-article) .notion-quote:not(.bg-gray) {
+  margin: 1.25rem 0 !important;
+  padding: 0 0 0 16px !important;
   border-left: 3px solid var(--article-purple) !important;
-  padding-left: 16px !important;
   font-size: 1.15rem;
   font-weight: 600;
+  text-align: left !important;
+  border-radius: 0 !important;
 }
 
 /* Numbered lists keep their numbers (site CSS removes list markers) */
@@ -133,4 +136,64 @@
 
 .super-content:has(.cc-article) ol.notion-numbered-list > .notion-list-item::marker {
   font-weight: 600;
+}
+
+/* Highlights row: a row of text-only columns (e.g. 01 / Missional / Matthew 28:19).
+ * Purple line on top, thin dividers; first line small purple, second bold, third muted.
+ * Columns holding images, videos or embeds keep the normal look. */
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) {
+  margin: .5rem 0 2.25rem !important;
+  border-top: 2px solid var(--article-purple);
+}
+
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column {
+  padding: 14px 0 0 18px;
+  border-left: 1px solid rgba(93, 56, 129, .28);
+}
+
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column:first-child {
+  padding-left: 0;
+  border-left: 0;
+}
+
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-text {
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: .82rem;
+  line-height: 1.5;
+}
+
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-text:nth-child(1 of .notion-text) {
+  font-size: .75rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+}
+
+.super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-text:nth-child(2 of .notion-text) {
+  margin: 4px 0 !important;
+  font-size: 1.1rem;
+  line-height: 1.3;
+  color: #462a6f;
+}
+
+/* Phone: two by two */
+@media (max-width: 800px) {
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column {
+    width: auto !important;
+    margin: 0 !important;
+  }
+
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .super-content:has(.cc-article) .notion-column-list:not(:has(.notion-image, .notion-video, .notion-embed, .super-embed)) .notion-column:nth-child(n + 3) {
+    border-top: 1px solid rgba(93, 56, 129, .28);
+  }
 }

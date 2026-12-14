@@ -1,0 +1,112 @@
+/* Photo collage: images in a pink callout become overlapping prints, one large in the middle.
+ * Made for 4 photos, in this order: left, centre (large), right, front.
+ * With 3 the front print is left out; a 5th and later are not shown.
+ * The callout's own text, icon and image captions are hidden. */
+
+.notion-callout.bg-pink-light:has(.notion-image) {
+  position: relative;
+  height: clamp(260px, 34vw, 400px);
+  margin: 1.25rem 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: none !important;
+}
+
+.notion-callout.bg-pink-light:has(.notion-image) .notion-callout__icon,
+.notion-callout.bg-pink-light:has(.notion-image) .notion-callout__content > :not(.notion-image),
+.notion-callout.bg-pink-light:has(.notion-image) .notion-image:nth-child(n + 5 of .notion-image),
+.notion-callout.bg-pink-light .notion-image .notion-caption {
+  display: none !important;
+}
+
+.notion-callout.bg-pink-light:has(.notion-image) .notion-callout__content {
+  position: static;
+  margin: 0 !important;
+}
+
+.notion-callout.bg-pink-light .notion-image {
+  position: absolute;
+  margin: 0 !important;
+  overflow: hidden;
+  border: 5px solid #fff;
+  border-radius: 4px;
+  background: #eee;
+  box-shadow: 0 3px 12px rgba(55, 53, 47, .14), 0 1px 3px rgba(55, 53, 47, .08);
+}
+
+.notion-callout.bg-pink-light .notion-image img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover;
+}
+
+/* Crops tuned for the vision photos; harmless on others */
+.notion-callout.bg-pink-light .notion-image:nth-child(1 of .notion-image) img { object-position: 72% 50%; }
+.notion-callout.bg-pink-light .notion-image:nth-child(2 of .notion-image) img { object-position: 50% 70%; }
+.notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) img { object-position: 50% 45%; }
+.notion-callout.bg-pink-light .notion-image:nth-child(4 of .notion-image) img { object-position: 55% 62%; }
+
+/* Desktop: left, centre, right in a row; the front print overlaps the right one */
+.notion-callout.bg-pink-light .notion-image:nth-child(1 of .notion-image) {
+  left: 1%; top: 14%; width: 30%; height: 62%;
+  transform: rotate(-2.5deg);
+  z-index: 1;
+}
+
+.notion-callout.bg-pink-light .notion-image:nth-child(2 of .notion-image) {
+  left: 25%; top: 2%; width: 48%; height: 82%;
+  z-index: 3;
+}
+
+.notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) {
+  left: 70%; top: 6%; width: 29%; height: 50%;
+  transform: rotate(2.5deg);
+  z-index: 2;
+}
+
+.notion-callout.bg-pink-light .notion-image:nth-child(4 of .notion-image) {
+  left: 67%; top: 58%; width: 24%; height: 40%;
+  transform: rotate(-2deg);
+  z-index: 4;
+}
+
+/* Phone: the large print on top, the right one tucked over its corner, two below */
+@media (max-width: 800px) {
+  .notion-callout.bg-pink-light:has(.notion-image) {
+    height: 82vw;
+    margin-top: .75rem !important;
+  }
+
+  .notion-callout.bg-pink-light .notion-image {
+    border-width: 4px;
+  }
+
+  .notion-callout.bg-pink-light .notion-image:nth-child(1 of .notion-image) {
+    left: 2%; top: 53%; width: 46%; height: 42%;
+    transform: rotate(-2deg);
+    z-index: 4;
+  }
+
+  .notion-callout.bg-pink-light .notion-image:nth-child(2 of .notion-image) {
+    left: 2%; top: 0; width: 66%; height: 58%;
+    z-index: 2;
+  }
+
+  .notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) {
+    left: 62%; top: 6%; width: 35%; height: 46%;
+    transform: rotate(2deg);
+    z-index: 3;
+  }
+
+  .notion-callout.bg-pink-light .notion-image:nth-child(3 of .notion-image) img {
+    object-position: 28% 50%;
+  }
+
+  .notion-callout.bg-pink-light .notion-image:nth-child(4 of .notion-image) {
+    left: 51%; top: 55%; width: 46%; height: 42%;
+    transform: rotate(1.5deg);
+    z-index: 4;
+  }
+}
