@@ -2954,6 +2954,101 @@ html.cc-photo-album-lock {
     transform: none;
   }
 }
+.super-content:has(.cc-article) {
+  --article-purple: #5d3881;
+  --article-muted: rgba(55, 53, 47, .74);
+}
+.super-content .cc-article {
+  margin: 1.25rem 0 .6rem;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--article-purple, #5d3881);
+}
+.super-content .cc-article:lang(zh) {
+  font-size: .9rem;
+  letter-spacing: .2em;
+}
+.super-content .cc-article:empty {
+  display: none;
+}
+.super-content:has(.cc-article:empty) .notion-root > h2.notion-heading:first-of-type {
+  margin-top: 1.25rem !important;
+}
+.super-content:has(.cc-article) .notion-root > h2.notion-heading:first-of-type {
+  margin: 0 0 1.5rem !important;
+  padding: 0 !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.01em;
+}
+.super-content:has(.cc-article) .notion-root > h2.notion-heading:first-of-type:lang(zh) {
+  letter-spacing: .04em;
+}
+.super-content:has(.cc-article) .notion-callout.color-default {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.super-content:has(.cc-article) .notion-callout.color-default .notion-callout__icon {
+  display: none !important;
+}
+.super-content:has(.cc-article) .notion-callout.color-default .notion-callout__content {
+  margin: 0 !important;
+  width: 100% !important;
+}
+.super-content:has(.cc-article) .notion-root > .notion-text:empty, .super-content:has(.cc-article) .notion-callout.color-default .notion-text:empty {
+  display: none;
+}
+.super-content:has(.cc-article) h3.notion-heading {
+  position: relative;
+  margin: 2.75rem 0 .75rem !important;
+  padding: 14px 0 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+.super-content:has(.cc-article) h3.notion-heading::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--article-purple);
+}
+.super-content:has(.cc-article) .notion-root > .notion-text, .super-content:has(.cc-article) .notion-callout.color-default .notion-text, .super-content:has(.cc-article) .notion-list-item {
+  font-size: 17px !important;
+  line-height: 1.8 !important;
+}
+.super-content:has(.cc-article) .notion-root > .notion-text:lang(zh), .super-content:has(.cc-article) .notion-callout.color-default .notion-text:lang(zh), .super-content:has(.cc-article) .notion-list-item:lang(zh) {
+  line-height: 1.95 !important;
+  letter-spacing: .02em;
+}
+.super-content:has(.cc-article) .notion-callout.color-default .notion-text {
+  margin: 0 0 .9rem !important;
+}
+.super-content:has(.cc-article) .notion-list-item::marker {
+  color: var(--article-purple);
+}
+.super-content:has(.cc-article) .notion-quote:not(.bg-gray) {
+  border-left: 3px solid var(--article-purple) !important;
+  padding-left: 16px !important;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.super-content:has(.cc-article) ol.notion-numbered-list {
+  list-style: decimal !important;
+  padding-left: 1.5em !important;
+}
+.super-content:has(.cc-article) ol.notion-numbered-list > .notion-list-item::marker {
+  font-weight: 600;
+}
 .navbar {
   max-width: var(--layout-max-width);
   margin-left: auto;

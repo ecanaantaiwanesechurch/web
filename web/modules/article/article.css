@@ -1,0 +1,136 @@
+/* Article style: a calm, readable look for long pages (Our Story, Our Vision, letters).
+ * Anchor: a Notion code block at the top of the page containing
+ *     super-embed:
+ *     <p class="cc-article">About Us</p>
+ * Its text becomes the small purple eyebrow (leave it empty for none); the page's first
+ * Heading 2 is the title.
+ * Only pages holding that block are styled; delete the block to switch the page back. */
+
+.super-content:has(.cc-article) {
+  --article-purple: #5d3881;
+  --article-muted: rgba(55, 53, 47, .74);
+}
+
+/* Eyebrow, from the anchor block itself */
+.super-content .cc-article {
+  margin: 1.25rem 0 .6rem;
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--article-purple, #5d3881);
+}
+
+.super-content .cc-article:lang(zh) {
+  font-size: .9rem;
+  letter-spacing: .2em;
+}
+
+/* The eyebrow is optional: an empty anchor still turns the style on */
+.super-content .cc-article:empty {
+  display: none;
+}
+
+.super-content:has(.cc-article:empty) .notion-root > h2.notion-heading:first-of-type {
+  margin-top: 1.25rem !important;
+}
+
+/* Title: the first Heading 2 */
+.super-content:has(.cc-article) .notion-root > h2.notion-heading:first-of-type {
+  margin: 0 0 1.5rem !important;
+  padding: 0 !important;
+  font-size: 2rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -.01em;
+}
+
+.super-content:has(.cc-article) .notion-root > h2.notion-heading:first-of-type:lang(zh) {
+  letter-spacing: .04em;
+}
+
+/* Plain (default-colour) callouts open up into sections; coloured callouts belong to other modules */
+.super-content:has(.cc-article) .notion-callout.color-default {
+  border: 0 !important;
+  background: none !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+
+.super-content:has(.cc-article) .notion-callout.color-default .notion-callout__icon {
+  display: none !important;
+}
+
+.super-content:has(.cc-article) .notion-callout.color-default .notion-callout__content {
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Empty spacer lines are not needed once headings carry their own space */
+.super-content:has(.cc-article) .notion-root > .notion-text:empty,
+.super-content:has(.cc-article) .notion-callout.color-default .notion-text:empty {
+  display: none;
+}
+
+/* Section headings: a short purple rule above each Heading 3 */
+.super-content:has(.cc-article) h3.notion-heading {
+  position: relative;
+  margin: 2.75rem 0 .75rem !important;
+  padding: 14px 0 0 !important;
+  font-size: 1.5rem !important;
+  font-weight: 700 !important;
+}
+
+.super-content:has(.cc-article) h3.notion-heading::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 2px;
+  background: var(--article-purple);
+}
+
+/* Reading size */
+.super-content:has(.cc-article) .notion-root > .notion-text,
+.super-content:has(.cc-article) .notion-callout.color-default .notion-text,
+.super-content:has(.cc-article) .notion-list-item {
+  font-size: 17px !important;
+  line-height: 1.8 !important;
+}
+
+.super-content:has(.cc-article) .notion-root > .notion-text:lang(zh),
+.super-content:has(.cc-article) .notion-callout.color-default .notion-text:lang(zh),
+.super-content:has(.cc-article) .notion-list-item:lang(zh) {
+  line-height: 1.95 !important;
+  letter-spacing: .02em;
+}
+
+.super-content:has(.cc-article) .notion-callout.color-default .notion-text {
+  margin: 0 0 .9rem !important;
+}
+
+.super-content:has(.cc-article) .notion-list-item::marker {
+  color: var(--article-purple);
+}
+
+/* Quotes: purple bar (the grey quote stays with service-times) */
+.super-content:has(.cc-article) .notion-quote:not(.bg-gray) {
+  border-left: 3px solid var(--article-purple) !important;
+  padding-left: 16px !important;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+/* Numbered lists keep their numbers (site CSS removes list markers) */
+.super-content:has(.cc-article) ol.notion-numbered-list {
+  list-style: decimal !important;
+  padding-left: 1.5em !important;
+}
+
+.super-content:has(.cc-article) ol.notion-numbered-list > .notion-list-item::marker {
+  font-weight: 600;
+}

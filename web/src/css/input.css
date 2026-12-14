@@ -8,6 +8,7 @@
 @import "../../modules/footer/footer.css";
 @import "../../modules/photo-browser/photo-browser.css";
 @import "../../modules/photo-album/photo-album.css";
+@import "../../modules/article/article.css";
 @plugin "daisyui" {
   prefix: "dui-";
 }
